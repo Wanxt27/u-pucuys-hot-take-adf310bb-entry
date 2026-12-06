@@ -35,6 +35,12 @@ if (!text.endsWith("\n") || text.slice(0, -1).includes("\n")) {
   throw new Error("entry.txt must be exactly one line plus a trailing newline");
 }
 const line = text.slice(0, -1);
+if (line !== line.trim()) {
+  throw new Error("line must not start or end with whitespace");
+}
+if (Buffer.from(text, "utf8").toString("utf8") !== text) {
+  throw new Error("entry.txt is not valid UTF-8 round-trip text");
+}
 if (line.length < 1 || line.length > 199) {
   throw new Error(`line is ${line.length} chars, outside the 1-199 gate`);
 }
