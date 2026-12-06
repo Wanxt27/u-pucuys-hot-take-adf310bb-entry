@@ -34,6 +34,12 @@ const text = back.toString("utf8");
 if (!text.endsWith("\n") || text.slice(0, -1).includes("\n")) {
   throw new Error("entry.txt must be exactly one line plus a trailing newline");
 }
+if (text.includes("\r")) {
+  throw new Error("entry.txt must not contain carriage returns");
+}
+if ((text.match(/\n/g) ?? []).length !== 1) {
+  throw new Error("entry.txt must contain exactly one newline, at the end");
+}
 const line = text.slice(0, -1);
 if (line !== line.trim()) {
   throw new Error("line must not start or end with whitespace");
